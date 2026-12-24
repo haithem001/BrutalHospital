@@ -39,5 +39,6 @@ void    player_draw(SDL_Renderer *renderer, Player *player);
 void    player_take_damage(Player *player, int damage);
 void    player_add_score(Player *player, int points);
 bool    player_add_item(Player *player, const char *name, int amount);
+bool player_remove_item(Player *player, const char *name, int amount);
 
 #endif

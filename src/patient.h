@@ -2,45 +2,50 @@
 #define PATIENT_H
 
 #include <SDL2/SDL.h>
-#include <SDL2/SDL_image.h>
+#include <stdbool.h>
+
+#define MAX_NAME       32
+#define MAX_DIALOGUE   256
+#define MAX_MEDS       3
+#define MAX_SYMPTOMS   4
+
+#define MAX_SPRITES    3
 
 typedef struct {
     char name[64];
-    SDL_Texture *picture;
-    char needed_meds[3][32];
+    char image_file[64];
+    SDL_Texture *image;
+    char needed_meds[MAX_MEDS][32];
     int med_count;
 } Disease;
 
 typedef struct {
-    char first_name[32];
-    char last_name[32];
-    Disease diseases[3];
-    int disease_count;
-    
-    SDL_Texture *sprites[3];
+    char first_name[MAX_NAME];
+    char last_name[MAX_NAME];
+    char dialogue[MAX_DIALOGUE];
+    char sprite_set[8];
+    SDL_Texture *sprites[MAX_SPRITES];
     int current_sprite;
-    
-    char dialogue[256];
+    Disease diseases[MAX_SYMPTOMS];
+    int disease_count;
 } Patient;
 
 typedef struct PatientNode {
-    Patient *data;
+    Patient *patient;
     struct PatientNode *next;
 } PatientNode;
 
 typedef struct {
     PatientNode *head;
-    PatientNode *tail;
-    int size;
+    int count;
 } PatientQueue;
 
-PatientQueue *queue_create();
-void queue_enqueue(PatientQueue *queue, Patient *patient);
-Patient *queue_dequeue(PatientQueue *queue);
-Patient *queue_peek(PatientQueue *queue);
-void queue_destroy(PatientQueue *queue);
+PatientQueue *queue_create(void);
+void queue_destroy(PatientQueue *q);
+void queue_enqueue(PatientQueue *q, Patient *p);
+Patient *queue_peek(PatientQueue *q);
 
 Patient *patient_generate(SDL_Renderer *renderer);
-void patient_destroy(Patient *patient);
+void patient_destroy(Patient *p);
 
 #endif

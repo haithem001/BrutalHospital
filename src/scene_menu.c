@@ -4,6 +4,10 @@
 
 #define MENU_ITEM_COUNT 2
 
+/* ---------- Per-text font sizes (menu) ---------- */
+#define FONT_MENU_TITLE_SIZE  48
+#define FONT_MENU_ITEM_SIZE   32
+
 static const char *menu_labels[MENU_ITEM_COUNT] = {
     "New Game",
     "Quit"
@@ -15,7 +19,7 @@ SceneType menu_scene_run(Game *game) {
     static Uint32 last_tick = 0;
     static int current_frame = 0;
     Uint32 now = SDL_GetTicks();
-    
+
     if (now - last_tick > 400) {
         current_frame = 1 - current_frame;
         last_tick = now;
@@ -31,8 +35,9 @@ SceneType menu_scene_run(Game *game) {
     }
 
     SDL_Color title_color = { 255, 230, 200, 255 };
-    text_draw_centered(game->renderer, game->text.title_font,
-                       "BRUTAL HOSPITAL", 250, 180, title_color);
+    text_draw_centered_at(game->renderer, &game->text,
+                          game->text.title_path, FONT_MENU_TITLE_SIZE,
+                          "BRUTAL HOSPITAL", 250, 180, title_color);
 
     SDL_Color item_color     = { 200, 200, 200, 255 };
     SDL_Color selected_color = { 255, 50, 50, 255 };
@@ -40,8 +45,9 @@ SceneType menu_scene_run(Game *game) {
     for (int i = 0; i < MENU_ITEM_COUNT; i++) {
         int y = 260 + i * 50;
         SDL_Color color = (i == selected) ? selected_color : item_color;
-        text_draw_centered(game->renderer, game->text.menu_font,
-                           menu_labels[i], 240, y, color);
+        text_draw_centered_at(game->renderer, &game->text,
+                              game->text.menu_path, FONT_MENU_ITEM_SIZE,
+                              menu_labels[i], 240, y, color);
 
         if (i == selected) {
             SDL_Rect marker = { 340, y + 12, 20, 20 };
@@ -49,7 +55,6 @@ SceneType menu_scene_run(Game *game) {
             SDL_RenderFillRect(game->renderer, &marker);
         }
     }
-
 
     const Uint8 *keys = SDL_GetKeyboardState(NULL);
 

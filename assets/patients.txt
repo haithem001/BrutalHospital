@@ -1,0 +1,170 @@
+# =====================================================================
+# BRUTAL HOSPITAL — patient & symptom data
+# Format: JSON-like, line-based.  Rules for the parser:
+#   - '#' starts a comment (ignore rest of line)
+#   - blocks use { ... }
+#   - entries are  key: value
+#   - strings are inside "double quotes"
+#   - lists are [ a, b, c ]  (commas optional)
+#   - references by key: patient.symptoms = [ M1, M4 ]
+# Filenames are relative to their asset folder:
+#   symptom images  ->  assets/meds/M*.png   (same folder as item-*.png)
+#   medicines       ->  assets/meds/item-*.png
+#   patient sprites ->  assets/patients/p*.png
+# =====================================================================
+
+symptoms {
+
+    M1 {
+        name: "Zombie Bite"
+        image: "M1.png"
+        medicine: "item-1"
+    }
+
+    M2 {
+        name: "Fever"
+        image: "M2.png"
+        medicine: "item-5"
+    }
+
+    M3 {
+        name: "Jaundiced Eye"
+        image: "M3.png"
+        medicine: "item-6"
+    }
+
+    M4 {
+        name: "Bloodshot Eye"
+        image: "M4.png"
+        medicine: "item-2"
+    }
+
+    M5 {
+        name: "Cold Shock"
+        image: "M5.png"
+        medicine: "item-4"
+    }
+
+    M6 {
+        name: "Virus"
+        image: "M6.png"
+        medicine: "item-3"
+    }
+
+    M7 {
+        name: "Hemorrhage"
+        image: "M7.png"
+        medicine: "item-12"
+    }
+
+    M8 {
+        name: "High Fever"
+        image: "M8.png"
+        medicine: "item-10"
+    }
+
+    M9 {
+        name: "Acnes"
+        image: "M9.png"
+        medicine: "item-11"
+    }
+
+    M10 {
+        name: "High Heart Rate"
+        image: "M10.png"
+        medicine: "item-13"
+    }
+
+    M11 {
+        name: "Bad DNA Test"
+        image: "M11.png"
+        medicine: "item-8"
+    }
+
+    # Spare medicines (no symptom uses them yet):
+    #   item-7  (green capsule)
+    #   item-9  (yellow capsule)
+}
+
+patients {
+
+    p0 {
+        first_name: "Julien"
+        last_name:  "Moreau"
+        full_name:  "Julien Moreau"
+        sprite_set: "p0"
+        sprites:    [ "p01.png", "p02.png", "p03.png" ]
+        dialogue:   "I can't feel my left arm... it's spreading."
+        symptoms:   [ M1, M4 ]
+    }
+
+    p1 {
+        first_name: "Claire"
+        last_name:  "Dubois"
+        full_name:  "Claire Dubois"
+        sprite_set: "p1"
+        sprites:    [ "p11.png", "p12.png", "p13.png" ]
+        dialogue:   "I'm burning up... my head is on fire."
+        symptoms:   [ M8, M2 ]
+    }
+
+    p2 {
+        first_name: "Malik"
+        last_name:  "Benali"
+        full_name:  "Malik Benali"
+        sprite_set: "p2"
+        sprites:    [ "p21.png", "p22.png", "p23.png" ]
+        dialogue:   "My face is breaking out... and something viral burns inside me."
+        symptoms:   [ M9, M6 ]
+    }
+
+    p3 {
+        first_name: "Linh"
+        last_name:  "Tran"
+        full_name:  "Linh Tran"
+        sprite_set: "p3"
+        sprites:    [ "p31.png", "p32.png", "p33.png" ]
+        dialogue:   "Everything looks yellow... and I feel this virus taking over."
+        symptoms:   [ M6, M3 ]
+    }
+
+    p4 {
+        first_name: "Sophie"
+        last_name:  "Laurent"
+        full_name:  "Sophie Laurent"
+        sprite_set: "p4"
+        sprites:    [ "p41.png", "p42.png", "p43.png" ]
+        dialogue:   "I'm freezing... and my DNA test came back wrong."
+        symptoms:   [ M5, M11 ]
+    }
+
+    p5 {
+        first_name: "Hugo"
+        last_name:  "Petit"
+        full_name:  "Hugo Petit"
+        sprite_set: "p5"
+        sprites:    [ "p51.png", "p52.png", "p53.png" ]
+        dialogue:   "My heart is racing... and I coughed blood all night."
+        symptoms:   [ M7, M10 ]
+    }
+
+    p6 {
+        first_name: "Bernard"
+        last_name:  "Leclerc"
+        full_name:  "Bernard Leclerc"
+        sprite_set: "p6"
+        sprites:    [ "p61.png", "p62.png", "p63.png" ]
+        dialogue:   "My heart is pounding out of my chest. I'm burning up."
+        symptoms:   [ M10, M8, M2 ]
+    }
+
+    p7 {
+        first_name: "Marguerite"
+        last_name:  "Fontaine"
+        full_name:  "Marguerite Fontaine"
+        sprite_set: "p7"
+        sprites:    [ "p71.png", "p72.png", "p73.png" ]
+        dialogue:   "My eyes are yellowing, my skin is breaking out... and the DNA test says I'm not human."
+        symptoms:   [ M3, M9, M11 ]
+    }
+}

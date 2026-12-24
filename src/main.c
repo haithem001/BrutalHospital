@@ -86,20 +86,34 @@ static bool game_init(Game *game) {
     game->cabin_map_desk = image_load(game->renderer, "assets/CabinMapDesk.png");
     game->cabin_map_consult = image_load(game->renderer, "assets/CabinMapConsult.png");
     game->scene_patient_bg = image_load(game->renderer, "assets/ScenePatient_bg.png");
+	    /* Back button sprites (pixelated, two frames) */
+    game->back_button = image_load(game->renderer, "assets/Left-1.png");
+    if (!game->back_button)
+        game->back_button = image_load(game->renderer, "assets/Left-1.png");
 
-    game->item_textures[0]  = image_load(game->renderer, "assets/meds/Cigarette.png");
-    game->item_textures[1]  = image_load(game->renderer, "assets/meds/inject_1.png");
-    game->item_textures[2]  = image_load(game->renderer, "assets/meds/inject_5.png");
-    game->item_textures[3]  = image_load(game->renderer, "assets/meds/inject_2.png");
-    game->item_textures[4]  = image_load(game->renderer, "assets/meds/inject_3.png");
-    game->item_textures[5]  = image_load(game->renderer, "assets/meds/inject_4.png");
-    game->item_textures[6]  = image_load(game->renderer, "assets/meds/pill_1.png");
-    game->item_textures[7]  = image_load(game->renderer, "assets/meds/pill_2.png");
-    game->item_textures[8]  = image_load(game->renderer, "assets/meds/pill_3.png");
-    game->item_textures[9]  = image_load(game->renderer, "assets/meds/pill_4.png");
-    game->item_textures[10] = image_load(game->renderer, "assets/meds/pill_5.png");
-    game->item_textures[11] = image_load(game->renderer, "assets/meds/potion_1.png");
-    game->item_textures[12] = image_load(game->renderer, "assets/meds/stitch.png");
+    game->back_button_pressed = image_load(game->renderer, "assets/Left-2.png");
+    if (!game->back_button_pressed)
+        game->back_button_pressed = image_load(game->renderer, "assets/Left-2.png");
+
+    
+    
+    for (int i = 0; i < TOTAL_ITEM_TYPES; i++) {
+        char path[160];
+        const char *formats[] = {
+            "assets/meds/item-%d.png",
+            "assets/meds/item-%d.png",
+            "assets/items/item-%d.png",
+            "item-%d.png"
+        };
+        game->item_textures[i] = NULL;
+        for (int f = 0; f < 4 && !game->item_textures[i]; f++) {
+            snprintf(path, sizeof(path), formats[f], i + 1);
+            game->item_textures[i] = image_load(game->renderer, path);
+        }
+        if (!game->item_textures[i]) {
+            fprintf(stderr, "Could not load item-%d.png\n", i + 1);
+        }
+    }
     
     game->patient_queue = queue_create();
     

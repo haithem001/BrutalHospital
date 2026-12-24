@@ -34,7 +34,8 @@ typedef struct {
     SDL_Texture   *cabin_map_desk;
     SDL_Texture   *cabin_map_consult;
     SDL_Texture   *scene_patient_bg;
-    
+	SDL_Texture *back_button;         
+    SDL_Texture *back_button_pressed;  
     SDL_Texture   *paper_bg;
     SDL_Texture   *item_textures[TOTAL_ITEM_TYPES];
 

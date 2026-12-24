@@ -92,8 +92,19 @@ void player_add_score(Player *player, int points) {
     player->score += points;
 }
 
+
+
 bool player_add_item(Player *player, const char *name, int amount) {
     if (!player) return false;
+
+    /* Stack if already owned */
+    for (int i = 0; i < player->item_count; i++) {
+        if (strcmp(player->items[i].name, name) == 0) {
+            player->items[i].amount += amount;
+            return true;
+        }
+    }
+
     if (player->item_count >= player->item_capacity) {
         int new_capacity = player->item_capacity * 2;
         Item *new_items = realloc(player->items, sizeof(Item) * new_capacity);
@@ -101,10 +112,28 @@ bool player_add_item(Player *player, const char *name, int amount) {
         player->items = new_items;
         player->item_capacity = new_capacity;
     }
+
     Item *new_item = &player->items[player->item_count];
     strncpy(new_item->name, name, sizeof(new_item->name) - 1);
     new_item->name[sizeof(new_item->name) - 1] = '\0';
     new_item->amount = amount;
     player->item_count++;
     return true;
+}
+
+bool player_remove_item(Player *player, const char *name, int amount) {
+    if (!player) return false;
+    for (int i = 0; i < player->item_count; i++) {
+        if (strcmp(player->items[i].name, name) == 0) {
+            if (player->items[i].amount > amount) {
+                player->items[i].amount -= amount;
+            } else {
+                for (int j = i; j < player->item_count - 1; j++)
+                    player->items[j] = player->items[j + 1];
+                player->item_count--;
+            }
+            return true;
+        }
+    }
+    return false;
 }
